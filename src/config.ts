@@ -1,3 +1,4 @@
+
 // Configuration for the Aternos -> Eaglercraft WebSocket proxy.
 // Environment variables can override the Aternos destination.
 
@@ -9,8 +10,10 @@ export const config: Config = {
     bindHost: "0.0.0.0",
     bindPort: Number.parseInt(process.env.PORT ?? "8080", 10),
     maxConcurrentClients: 20,
-    // Use the pure-JS image path on Render to avoid native PNG decoding issues.
+
+    // Use the pure-JS image path on Render.
     useNatives: false,
+
     skinServer: {
       skinUrlWhitelist: undefined,
       cache: {
@@ -20,11 +23,13 @@ export const config: Config = {
         skinCachePruneInterval: 10 * 60 * 1000,
       },
     },
+
     motd: {
       l1: "§acome join our §olittle §4§nsecret§4 §a§lROOM",
       l2: "§kG§r §lJENNYS MOD§r §kl",
       iconURL: "icon.png",
     },
+
     ratelimits: {
       lockout: 10,
       limits: {
@@ -36,20 +41,29 @@ export const config: Config = {
         connect: 100,
       },
     },
+
     origins: {
       allowOfflineDownloads: true,
       originWhitelist: null,
       originBlacklist: null,
     },
+
+    // TownSMP Aternos server
     server: {
-      host: "windowsTw.aternos.me",
-      port: 49864,
+      host: process.env.ATERNOS_HOST ?? "TownSMP-oZDs.aternos.me",
+      port: Number.parseInt(
+        process.env.ATERNOS_FALLBACK_PORT ?? "34419",
+        10
+      ),
     },
+
     accounts: {
       folder: process.env.ACCOUNT_DATA_DIR ?? "data/accounts",
       exportFile: process.env.ACCOUNT_EXPORT_FILE ?? "data/players.txt",
-      preserveLegacyPlayerData: process.env.PRESERVE_LEGACY_PLAYERDATA !== "false",
+      preserveLegacyPlayerData:
+        process.env.PRESERVE_LEGACY_PLAYERDATA !== "false",
     },
+
     tls: undefined,
   },
 };
