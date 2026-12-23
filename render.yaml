@@ -10,6 +10,6 @@ services:
       - key: NODE_VERSION
         value: 22.14.0
       - key: ATERNOS_HOST
-        value: windowsTw.aternos.me
+        value: TownSMP-oZDs.aternos.me
       - key: ATERNOS_FALLBACK_PORT
-        value: "49864"
+        value: "34419"
